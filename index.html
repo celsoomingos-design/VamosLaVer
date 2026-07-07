@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Amor da Minha Vida - Nuzana Domingos</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background: linear-gradient(135deg, #ffebee, #ffc1071a, #fce4ec); 
+            color: #4a148c; 
+            font-family: 'Georgia', serif; 
+            min-height: 100vh;
+            padding: 30px 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #tela-login {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #ad1457, #4a148c);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        #tela-login h2 { font-size: 26px; font-family: 'Times New Roman', serif; margin-bottom: 15px; }
+        #tela-login p { font-style: italic; opacity: 0.9; font-size: 15px; margin-bottom: 20px; }
+        .input-pass {
+            padding: 12px 20px;
+            width: 80%;
+            max-width: 280px;
+            border-radius: 50px;
+            border: 2px solid #ff4081;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            color: #4a148c;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .btn-logar {
+            background: #ff4081;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: background 0.2s;
+        }
+        .btn-logar:hover { background: #e91e63; }
+        
+        .main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .hearts-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 25px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(213, 0, 0, 0.1);
+            backdrop-filter: blur(8px);
+            border: 2px solid #f8bbd0;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 { font-size: 32px; color: #880e4f; margin-bottom: 10px; font-family: 'Times New Roman', serif; }
+        .subtitle { font-style: italic; color: #ad1457; margin-bottom: 30px; font-size: 18px; }
+        
+        .photo-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 30px 0; }
+        .photo-card {
+            background: white;
+            padding: 10px 10px 25px 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transform: rotate(-3deg);
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+        }
+        .photo-card:nth-child(even) { transform: rotate(3deg); }
+        .photo-card:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 2; }
+        .photo-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 4px; }
+        .photo-caption { font-size: 14px; margin-top: 10px; color: #880e4f; font-weight: bold; }
+
+        .love-letter {
+            text-align: left;
+            line-height: 1.8;
+            font-size: 17px;
+            background: #fff8f9;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #d81b60;
+            margin: 30px 0;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+        .love-letter p { margin-bottom: 15px; }
+
+        .banner-sticker {
+            background: #ad1457;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 15px;
+            margin: 15px 0;
+            box-shadow: 0 4px 10px rgba(173,20,87,0.3);
+        }
+
+        .music-box {
+            background: #880e4f;
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+        .music-box p { margin-bottom: 10px; font-size: 14px; }
+        audio { width: 100%; margin-top: 5px; }
+
+        .video-box {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            border: 2px dashed #ad1457;
+            margin: 30px 0 10px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .video-box h3 { color: #880e4f; margin-bottom: 10px; font-size: 18px; }
+        .video-box video { width: 100%; border-radius: 12px; max-height: 400px; background: #000; }
+        
+        .som-btn {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(216,27,96,0.3);
+            transition: background 0.2s;
+        }
+        .som-btn:hover { background: #ad1457; }
+
+        footer { margin-top: 40px; font-size: 14px; color: #ad1457; font-weight: bold; }
+        
+        @keyframes floatHearts {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="tela-login">
+        <h2>🔓 Portal Secreto do Nosso Amor</h2>
+        <p>Insere a combinação mágica para abrir o teu tesouro...</p>
+        <input type="password" id="inputSenha" class="input-pass" placeholder="Código de acesso">
+        <br>
+        <button class="btn-logar" onclick="verificarLogin()">Entrar no Nosso Mundo ❤️</button>
+    </div>
+
+    <div class="main-content" id="conteudoProtegido">
+        <div class="hearts-bg" id="heartsContainer"></div>
+
+        <div class="container">
+            <h1>Para a Minha Nuzelle 👑</h1>
+            <p class="subtitle">"Mesmo longe, o meu coração bate ao ritmo do teu, meu bem!"</p>
+
+            <div class="love-letter">
+                <p><strong>Meu amor,</strong></p>
+                <p>Escrevo isto para que nunca te esqueças do quanto és essencial na minha vida. O nosso namoro começou em 03/06/2026, mas nosso amor já existia bem antes disso e meu mundo ganhou uma cor completamente diferente. Não importa a distância física que nos separa agora.. o que nós construímos atravessa qualquer essa "distância".😍❤️</p>
+                <p>Amo lembrar-me de cada detalhe nosso, cada beijo, cada abraço, cada "Eu te Amo", cada momento nosso, cada conversa, cada convívio, cada risada, cada sorriso e cada "Tenho orgulho de vc!". A forma como vencemos os medos e como estamos lutando para fazer valer a pena, é simplesmente incrível e não poderia desejar alguém melhor para partilhar o resto da minha vida! Amo-te mais do posso dizer e mais do que posso contar...amar-te virou ar para meus pulmões, é como meu coração aprendeu a se alimentar, é minha rotina e hoje já não sei "não te amar, por isso, tenho muito medo de te perder, Minha mulher💕✨</p>
+            </div>
+
+            <span class="banner-sticker">❤️ Com vc, minha vida ganhou Sentido!❤️</span>
+
+            <div class="photo-gallery">
+                <div class="photo-card">
+                    <img src="img/F.jpg" alt="Momento Nosso">
+                    <div class="photo-caption"> Nosso dia na Fal👩‍❤️‍💋‍👨</div>
+                </div>
+                <div class="photo-card">
+                    <img src="img/C.jpg" alt="Momento Lindo">
+                    <div class="photo-caption">Frente às ondas do mar 🌊</div>
+                </div>
+                <div class="photo-card">
+                    <img src="img/G.jpg" alt="A Nossa Casa">
+                    <div class="photo-caption"> Minha esposa💕🗝️</div>
+                </div>
+                <div class="photo-card">
+                    <img src="img/AA.jpeg" alt="Alianças">
+                    <div class="photo-caption"> minha aliança💍</div>
+                </div>
+            </div>
+
+            <div class="love-letter" style="border-left-color: #ffb300;">
+                <p>Ainda me lembro da primerira vez que a gente ficou a sós, foi tão incrível que tive de planejar outra, e sendo bem honesto, quero sempre mais...quero-te perto de mim todos os dias, quero sentir seu cheiro sempre que estiver cansado..quero sentir seu calor sempre que estiver em baixo...quero que estejas lá pra mim sempree e pds crer que eu estarei cá pra ti, sempre meu amor!😘❤️‍🔥</p>
+                <p>Como no teu filme favorito, eu escolheria amar-te todos os dias, vezes sem conta, <strong>como se fosse a primeira vez</strong>.💓</p>
+            </div>
+
+            <div class="music-box">
+                <p>🎵 Na minha back, na tua back kkkkkkk</p>
+                <audio id="musicaFundo" src="mus/Prodígio X Deezy X Don G - Relationship Goals.mp3" controls loop></audio>
+            </div>
+
+            <div class="video-box">
+                <h3>Um mimo especial para ti, meu amor!✨</h3>
+                <video id="meuVideo" autoplay loop muted playsinline poster="img/C.jpg">
+                    <source src="vid/nosso-video.mp4" type="video/mp4">
+                    O teu navegador não suporta a reprodução deste vídeo.
+                </video>
+                <br>
+                  <button class="som-btn" id="btnSom" onclick="ligarSom()">🔊 Ouvir com Som</button>
+            </div>
+
+            <footer>Com todo o amor do mundo, do teu Querido Príncipe!✨
+                <p>Amo-te Amor da Minha Vida.❤️</p>
+                <p>O meu ❤️ é SÓ TEU!</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        function verificarLogin() {
+            const senhaIntroduzida = document.getElementById('inputSenha').value.trim();
+            const telaLogin = document.getElementById('tela-login');
+            const conteudo = document.getElementById('conteudoProtegido');
+            const audiofundo = document.getElementById('musicaFundo');
+
+            if (senhaIntroduzida === '0329160522') {
+                telaLogin.style.display = 'none';
+                conteudo.style.display = 'block';
+                setTimeout(() => { conteudo.style.opacity = '1'; }, 50);
+                audiofundo.play().catch(e => console.log("Áudio pendente."));
+                setInterval(createHeart, 400);
+            } else {
+                alert('Código incorreto, meu amor! Revê os números que conquistaste na jornada. 🧭');
+            }
+        }
+
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+            heart.style.animation = `floatHearts ${Math.random() * 3 + 3}s linear forwards`;
+            heart.style.opacity = Math.random();
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        function ligarSom() {
+            const video = document.getElementById('meuVideo');
+            const botao = document.getElementById('btnSom');
+            
+            if (video.muted) {
+                video.muted = false;
+                botao.innerHTML = "🔇 Tirar Som";
+                botao.style.background = "#721c24";
+            } else {
+                video.muted = true;
+                botao.innerHTML = "🔊 Ouvir com Som";
+                botao.style.background = "#d81b60";
+            }
+        }
+    </script>
+</body>
+</html>
